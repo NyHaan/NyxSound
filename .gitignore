@@ -1,0 +1,6 @@
+# Programa compilado y datos de cada PC
+*.exe
+ajustes.ini
+historial.csv
+historial.csv.nuevo
+desktop.ini

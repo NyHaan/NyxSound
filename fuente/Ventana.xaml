@@ -1,0 +1,204 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:o="clr-namespace:NyxSound;assembly=NyxSound"
+        Title="NyxSound" Width="1060" Height="690" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="#19191B" Foreground="#D6D9E4" FontFamily="Bahnschrift, Segoe UI" FontStretch="SemiCondensed" FontSize="15" UseLayoutRounding="True">
+  <WindowChrome.WindowChrome><WindowChrome CaptionHeight="42" ResizeBorderThickness="0" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+  <Window.Resources>
+    <!-- Un solo papel y una sola tinta. El color del aro (Acento y Halo) es la única nota de color. -->
+    <SolidColorBrush x:Key="Papel" Color="#19191B"/><SolidColorBrush x:Key="Tinta" Color="#C9CDDB"/><SolidColorBrush x:Key="Tenue" Color="#9DA0AE"/><SolidColorBrush x:Key="Linea" Color="#5A5C68"/>
+    <SolidColorBrush x:Key="Acento" Color="#E124FF"/><SolidColorBrush x:Key="Halo" Color="Transparent"/>
+    <Style x:Key="Foco"><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Rectangle Margin="-4" Stroke="#C9CDDB" StrokeDashArray="2 2"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="Etiqueta" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Tenue}"/><Setter Property="FontSize" Value="14"/><Setter Property="Margin" Value="0,0,0,7"/></Style>
+    <Style x:Key="Nota" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Tenue}"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="FontSize" Value="14"/><Setter Property="LineHeight" Value="19"/></Style>
+    <Style x:Key="Cifra" TargetType="TextBlock"><Setter Property="FontStretch" Value="Condensed"/><Setter Property="FontSize" Value="42"/></Style>
+    <Style x:Key="Frase" TargetType="TextBlock"><Setter Property="FontSize" Value="25"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="16,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Grid><Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{StaticResource Tinta}" BorderThickness="1"/><Border x:Name="i" Margin="3" BorderBrush="{StaticResource Linea}" BorderThickness="1"/>
+          <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="i" Property="BorderBrush" Value="{StaticResource Tinta}"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.7"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Principal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="{StaticResource Tinta}"/><Setter Property="Foreground" Value="{StaticResource Papel}"/></Style>
+    <Style x:Key="Marco" TargetType="Button">
+      <Setter Property="Width" Value="46"/><Setter Property="Height" Value="34"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="10"/><Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Tinta}"/><Setter Property="Foreground" Value="{StaticResource Papel}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Muestra" TargetType="Button">
+      <Setter Property="Width" Value="42"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Grid Background="Transparent"><Path x:Name="a" Data="M 21,1 L 41,21 L 21,41 L 1,21 Z" Stroke="{StaticResource Linea}"/><Path Data="M 21,7 L 35,21 L 21,35 L 7,21 Z" Fill="{TemplateBinding Background}"/></Grid>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="a" Property="Stroke" Value="{StaticResource Tinta}"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="a" Property="Stroke" Value="{StaticResource Tinta}"/></Trigger><Trigger Property="Tag" Value="si"><Setter TargetName="a" Property="Stroke" Value="{StaticResource Tinta}"/><Setter TargetName="a" Property="StrokeThickness" Value="2"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#A0A3B1"/><Setter Property="Cursor" Value="Hand"/><Setter Property="GroupName" Value="nav"/><Setter Property="Margin" Value="0,0,15,0"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Grid Background="Transparent"><ContentPresenter Margin="0,0,0,12"/><Path x:Name="r" VerticalAlignment="Bottom" Stretch="Fill" Height="5" Fill="{StaticResource Tinta}" Data="M 0,3 L 0.38,1.6 L 1,0 L 0.7,2.6 L 0.96,3.4 L 0.3,4.4 L 0.05,5 Z" Visibility="Hidden"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Tinta}"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="r" Property="Visibility" Value="Visible"/><Setter Property="Foreground" Value="#E9EBF3"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Seg" TargetType="Border"><Setter Property="BorderBrush" Value="{StaticResource Linea}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="3"/><Setter Property="HorizontalAlignment" Value="Left"/></Style>
+    <Style x:Key="Op" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="b" Background="Transparent" Padding="13,5"><ContentPresenter HorizontalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#22C9CDDB"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Tinta}"/><Setter Property="Foreground" Value="{StaticResource Papel}"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#D6D9E4"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+        <Grid Background="Transparent" MinHeight="36"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <ContentPresenter VerticalAlignment="Center" Margin="0,0,16,0"/>
+          <Grid Grid.Column="1" Width="48" Height="24" VerticalAlignment="Center">
+            <Path x:Name="p" Data="M 8,0.5 L 40,0.5 L 47.5,12 L 40,23.5 L 8,23.5 L 0.5,12 Z" Stroke="{StaticResource Tinta}" Fill="Transparent"/>
+            <Path x:Name="e" Data="M 8,0 L 16,8 L 8,16 L 0,8 Z" Fill="#8D909E" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0"/></Grid></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="p" Property="Fill" Value="{StaticResource Tinta}"/><Setter TargetName="e" Property="Fill" Value="{StaticResource Papel}"/><Setter TargetName="e" Property="HorizontalAlignment" Value="Right"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Mudo" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="Slider">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+        <Grid Height="26" Background="Transparent"><Border Height="10" BorderBrush="{StaticResource Tinta}" BorderThickness="1" Padding="2"><Border Background="{TemplateBinding Background}"/></Border>
+          <Track x:Name="PART_Track"><Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Mudo}" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Mudo}" Command="Slider.IncreaseLarge"/></Track.IncreaseRepeatButton>
+            <Track.Thumb><Thumb Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Path Data="M 9,0 L 18,13 L 9,26 L 0,13 Z" Fill="#E9EBF3" Stroke="#19191B" StrokeThickness="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/><Setter Property="MinWidth" Value="10"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+        <Track x:Name="PART_Track" IsDirectionReversed="True"><Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Mudo}" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Mudo}" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+          <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="Transparent"><Rectangle Width="4" Fill="{StaticResource Linea}"/></Border></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="460"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Rectangle x:Name="Grano" Grid.ColumnSpan="2" IsHitTestVisible="False"><Rectangle.CacheMode><BitmapCache/></Rectangle.CacheMode></Rectangle>
+
+    <!-- Los audífonos, en vivo, puestos en la calavera -->
+    <Grid>
+      <Grid><Grid.CacheMode><BitmapCache/></Grid.CacheMode>
+        <Rectangle x:Name="Resplandor" Fill="{DynamicResource Halo}"/>
+        <Image x:Name="Escena" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+      </Grid>
+      <Viewbox x:Name="Plano" Width="432" Margin="0,65,0,0" VerticalAlignment="Top"><Canvas x:Name="Dibujo" Width="720" Height="670"/></Viewbox>
+      <o:Letras Texto="NYXSOUND" Alto="19" Margin="22,9,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="{StaticResource Tinta}"/>
+      <StackPanel VerticalAlignment="Bottom" Margin="62,0,62,24">
+        <DockPanel>
+          <Button x:Name="BtnLeer" DockPanel.Dock="Right" VerticalAlignment="Bottom" Margin="0,0,0,6" Content="Leer batería"/>
+          <StackPanel><TextBlock x:Name="Conexion" Foreground="{StaticResource Tenue}" TextWrapping="Wrap"/><TextBlock x:Name="Bateria" Style="{StaticResource Cifra}" FontSize="50" Margin="0,-6,0,0"/></StackPanel>
+        </DockPanel>
+        <UniformGrid x:Name="Barra" Rows="1" Height="20" Margin="-6,2,-6,0"/>
+        <TextBlock x:Name="Tiempo" Foreground="{StaticResource Tenue}" Margin="0,8,0,0" TextWrapping="Wrap" Height="38"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- Ajustes -->
+    <Grid Grid.Column="1">
+      <Image x:Name="MarcoPanel" Stretch="None" Margin="-44,0,0,0" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+        <Button x:Name="BtnMinimizar" Style="{StaticResource Marco}" Content="&#xE921;" AutomationProperties.Name="Minimizar"/>
+        <Button x:Name="BtnCerrar" Style="{StaticResource Marco}" Content="&#xE8BB;" AutomationProperties.Name="Cerrar"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Margin="0,80,14,0" HorizontalAlignment="Center" VerticalAlignment="Top">
+        <RadioButton x:Name="NavSonido" Style="{StaticResource Nav}" IsChecked="True" AutomationProperties.Name="Sonido"><o:Letras Texto="SONIDO" Alto="13"/></RadioButton>
+        <RadioButton x:Name="NavMicro" Style="{StaticResource Nav}" AutomationProperties.Name="Micro"><o:Letras Texto="MICRO" Alto="13"/></RadioButton>
+        <RadioButton x:Name="NavPrueba" Style="{StaticResource Nav}" AutomationProperties.Name="Prueba"><o:Letras Texto="PRUEBA" Alto="13"/></RadioButton>
+        <RadioButton x:Name="NavBateria" Style="{StaticResource Nav}" AutomationProperties.Name="Batería"><o:Letras Texto="BATERÍA" Alto="13"/></RadioButton>
+        <RadioButton x:Name="NavBotones" Style="{StaticResource Nav}" AutomationProperties.Name="Botones"><o:Letras Texto="BOTONES" Alto="13"/></RadioButton>
+        <RadioButton x:Name="NavOpciones" Style="{StaticResource Nav}" Margin="0" AutomationProperties.Name="Opciones"><o:Letras Texto="OPCIONES" Alto="13"/></RadioButton>
+      </StackPanel>
+      <Image x:Name="Filete" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="42,120,0,0"/>
+      <Grid Margin="44,152,58,48">
+
+        <DockPanel x:Name="PagSonido">
+          <StackPanel DockPanel.Dock="Top">
+            <o:Letras Texto="VOLUMEN" Alto="17" Margin="0,-6,0,8" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="62"/><ColumnDefinition Width="112"/></Grid.ColumnDefinitions>
+              <Slider x:Name="Volumen" Minimum="0" Maximum="100" LargeChange="5" IsMoveToPointEnabled="True" AutomationProperties.Name="Volumen"/>
+              <TextBlock x:Name="VolumenTxt" Grid.Column="1" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0"/>
+              <Button x:Name="BtnMudo" Grid.Column="2" Content="Silenciar"/>
+            </Grid>
+            <TextBlock x:Name="VolumenNota" Style="{StaticResource Nota}" FontSize="13" LineHeight="17" Margin="0,6,0,14"/>
+            <TextBlock Text="Por dónde suena Windows" Style="{StaticResource Etiqueta}"/>
+            <Border Style="{StaticResource Seg}"><WrapPanel x:Name="Salidas"/></Border>
+            <TextBlock x:Name="SalidaNota" Style="{StaticResource Nota}" FontSize="13" LineHeight="17" Margin="0,6,0,0"/>
+            <o:Letras Texto="PROGRAMAS" Alto="17" Margin="0,12,0,8" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          </StackPanel>
+          <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Programas"/></ScrollViewer>
+        </DockPanel>
+
+        <StackPanel x:Name="PagMicro" Visibility="Collapsed">
+          <o:Letras Texto="MICRÓFONO" Alto="17" Margin="0,-6,0,8" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="62"/><ColumnDefinition Width="112"/></Grid.ColumnDefinitions>
+            <Slider x:Name="MicroVol" Minimum="0" Maximum="100" LargeChange="5" IsMoveToPointEnabled="True" AutomationProperties.Name="Volumen del micro"/>
+            <TextBlock x:Name="MicroVolTxt" Grid.Column="1" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0"/>
+            <Button x:Name="BtnMicroMudo" Grid.Column="2" Content="Silenciar"/>
+          </Grid>
+          <TextBlock Text="Lo que está oyendo" Style="{StaticResource Etiqueta}" Margin="0,16,0,7"/>
+          <Border BorderBrush="{StaticResource Linea}" BorderThickness="1" Height="16" Padding="3"><Rectangle x:Name="MicroNivel" Fill="{DynamicResource Acento}" HorizontalAlignment="Left" Width="0"/></Border>
+          <TextBlock x:Name="MicroNota" Style="{StaticResource Nota}" FontSize="13" LineHeight="17" Margin="0,8,0,0" MinHeight="34"/>
+          <TextBlock Text="Micro que usa Windows" Style="{StaticResource Etiqueta}" Margin="0,14,0,7"/>
+          <Border Style="{StaticResource Seg}"><WrapPanel x:Name="Entradas"/></Border>
+          <o:Letras Texto="CÓMO TE OYEN" Alto="17" Margin="0,18,0,10" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <StackPanel Orientation="Horizontal"><Button x:Name="BtnGrabar" Style="{StaticResource Principal}" Content="Grabar y oírme"/><TextBlock x:Name="GrabarTxt" Foreground="{StaticResource Tenue}" VerticalAlignment="Center" Margin="16,0,0,0"/></StackPanel>
+          <TextBlock Style="{StaticResource Nota}" FontSize="13" LineHeight="17" Margin="0,10,0,0" Text="Graba cuatro segundos y te los pone. No se guarda nada en el disco."/>
+        </StackPanel>
+
+        <StackPanel x:Name="PagPrueba" Visibility="Collapsed">
+          <o:Letras Texto="CADA LADO" Alto="17" Margin="0,-6,0,12" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <WrapPanel>
+            <Button x:Name="BtnIzq" Content="Izquierdo" Margin="0,0,10,0"/><Button x:Name="BtnAmbos" Content="Los dos" Margin="0,0,10,0"/><Button x:Name="BtnDer" Content="Derecho"/>
+          </WrapPanel>
+          <Grid Margin="0,18,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="80"/><ColumnDefinition/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="26"/><RowDefinition Height="26"/></Grid.RowDefinitions>
+            <TextBlock Text="Izquierdo" Foreground="{StaticResource Tenue}" VerticalAlignment="Center"/><TextBlock Grid.Row="1" Text="Derecho" Foreground="{StaticResource Tenue}" VerticalAlignment="Center"/>
+            <Border Grid.Column="1" BorderBrush="{StaticResource Linea}" BorderThickness="1" Height="16" Padding="3"><Rectangle x:Name="NivelIzq" Fill="{DynamicResource Acento}" HorizontalAlignment="Left" Width="0"/></Border>
+            <Border Grid.Column="1" Grid.Row="1" BorderBrush="{StaticResource Linea}" BorderThickness="1" Height="16" Padding="3"><Rectangle x:Name="NivelDer" Fill="{DynamicResource Acento}" HorizontalAlignment="Left" Width="0"/></Border>
+          </Grid>
+          <o:Letras Texto="GRAVES Y AGUDOS" Alto="17" Margin="0,24,0,12" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <StackPanel Orientation="Horizontal"><Button x:Name="BtnBarrido" Style="{StaticResource Principal}" Content="Empezar barrido"/><TextBlock x:Name="BarridoTxt" FontStretch="Condensed" FontSize="30" VerticalAlignment="Center" Margin="18,0,0,0"/></StackPanel>
+          <TextBlock Style="{StaticResource Nota}" Margin="0,12,0,0" Text="Un tono sube de 20 a 20.000 Hz en nueve segundos. Es normal no oír el principio ni el final. Si zumba o se va de un lado a media subida, algo falla en ese audífono."/>
+          <TextBlock x:Name="PruebaTxt" Margin="0,14,0,0" TextWrapping="Wrap" Foreground="#E9B872"/>
+        </StackPanel>
+
+        <StackPanel x:Name="PagBateria" Visibility="Collapsed">
+          <Grid Margin="0,-12,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock x:Name="BatQuedan" Style="{StaticResource Cifra}"/><TextBlock Text="te quedan de uso" Style="{StaticResource Etiqueta}"/></StackPanel>
+            <StackPanel Grid.Column="1"><TextBlock x:Name="BatDura" Style="{StaticResource Cifra}"/><TextBlock Text="dura una carga entera" Style="{StaticResource Etiqueta}"/></StackPanel>
+            <StackPanel Grid.Column="2"><TextBlock x:Name="BatUsados" Style="{StaticResource Cifra}"/><TextBlock Text="usados en esta carga" Style="{StaticResource Etiqueta}"/></StackPanel>
+          </Grid>
+          <TextBlock x:Name="BatNota" Style="{StaticResource Nota}" FontSize="13" LineHeight="17" Margin="0,2,0,14" MinHeight="34"/>
+          <DockPanel Margin="0,0,0,8"><TextBlock x:Name="GrafTitulo" DockPanel.Dock="Right" Foreground="{StaticResource Tenue}" FontSize="13" VerticalAlignment="Bottom"/><o:Letras Texto="HISTORIAL" Alto="17" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/></DockPanel>
+          <Canvas x:Name="Grafica" Width="498" Height="150" HorizontalAlignment="Left" Background="Transparent"/>
+          <o:Letras Texto="CADA CARGA" Alto="17" Margin="0,10,0,6" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <StackPanel x:Name="Cargas"/>
+        </StackPanel>
+
+        <ScrollViewer x:Name="PagBotones" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"><StackPanel>
+          <TextBlock Style="{StaticResource Nota}" Margin="0,0,0,10" Text="Esto lo guardan los propios audífonos: solo se cambia con sus botones."/>
+          <StackPanel x:Name="Chuleta"/>
+        </StackPanel></ScrollViewer>
+
+        <StackPanel x:Name="PagOpciones" Visibility="Collapsed">
+          <o:Letras Texto="BATERÍA" Alto="19" Margin="0,-6,0,6" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <CheckBox x:Name="Sola" Content="Leerla sola cuando no uses el sonido ni el micro"/>
+          <TextBlock x:Name="SolaNota" Style="{StaticResource Nota}" FontSize="13" LineHeight="17" Margin="0,0,64,4"/>
+          <CheckBox x:Name="Avisar" Content="Avisarme cuando baje del 15 %"/>
+          <o:Letras Texto="COLOR" Alto="19" Margin="0,18,0,10" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <WrapPanel x:Name="Muestras" Margin="-1,0,0,0"/>
+          <o:Letras Texto="LA APP" Alto="19" Margin="0,20,0,6" HorizontalAlignment="Left" Foreground="{StaticResource Tinta}"/>
+          <CheckBox x:Name="Inicio" Content="Abrir con Windows, junto al reloj"/>
+          <CheckBox x:Name="Bandeja" Content="Al cerrar, seguir junto al reloj"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
